@@ -5,6 +5,10 @@ import {
   parsePoiCsv,
   type PoiResponse,
 } from './data/poi'
+import BrandMark from './components/BrandMark'
+import ChartCard from './components/ChartCard'
+import ReportReader from './components/ReportReader'
+import { SiteFooter, SiteHeader } from './components/SiteChrome'
 import './App.css'
 
 type Filters = {
@@ -33,11 +37,11 @@ const emptyFilters: Filters = {
 }
 
 const bands = [
-  { label: 'Exceptional opportunity', min: 90, color: '#315f54' },
-  { label: 'High opportunity', min: 75, color: '#658d77' },
-  { label: 'Moderate', min: 60, color: '#d3a34f' },
-  { label: 'Low', min: 40, color: '#d27e55' },
-  { label: 'Critical opportunity gap', min: 0, color: '#a94b42' },
+  { label: 'Exceptional opportunity', min: 90, color: '#14532D' },
+  { label: 'High opportunity', min: 75, color: '#4F772D' },
+  { label: 'Moderate', min: 60, color: '#D6A53D' },
+  { label: 'Low', min: 40, color: '#B45309' },
+  { label: 'Critical opportunity gap', min: 0, color: '#A43D36' },
 ]
 
 const aiOptions = ['Daily', 'Weekly', 'Occasionally', 'Never']
@@ -50,14 +54,7 @@ const incomeOptions = [
   'Ambiguous (excluded)',
   'Not reported',
 ]
-const aspirationColors = [
-  '#355d50',
-  '#8fae91',
-  '#d5a452',
-  '#cd7953',
-  '#b74f46',
-  '#8194a0',
-]
+const aspirationColors = ['#14532D', '#B45309', '#526779', '#789078', '#9A493B', '#A8A18D']
 const minimumGroupSize = 5
 const minimumScatterSize = 10
 
@@ -100,33 +97,10 @@ function formatCount(value: number) {
   return new Intl.NumberFormat('en').format(value)
 }
 
-function ChartHeading({
-  eyebrow,
-  title,
-  description,
-  unit,
-}: {
-  eyebrow: string
-  title: string
-  description: string
-  unit?: string
-}) {
-  return (
-    <div className="chart-heading">
-      <div>
-        <p className="chart-eyebrow">{eyebrow}</p>
-        <h3>{title}</h3>
-        <p className="chart-description">{description}</p>
-      </div>
-      {unit && <span className="chart-unit">{unit}</span>}
-    </div>
-  )
-}
-
 function HorizontalBars({
   values,
   metric = 'score',
-  accent = '#315f54',
+  accent = '#14532D',
   maxValue = 100,
   countTotal,
   emptyText = `No reportable groups (n ≥ ${minimumGroupSize}) match these filters.`,
@@ -279,7 +253,7 @@ function ScatterPlot({
               cx={cx}
               cy={cy}
               r="3.5"
-              fill="#315f54"
+              fill="#14532D"
               fillOpacity="0.48"
               stroke="#fff"
               strokeWidth="0.8"
@@ -395,7 +369,7 @@ function AspirationDonut({ responses }: { responses: PoiResponse[] }) {
   return (
     <div className="donut-layout">
       <svg viewBox="0 0 210 210" role="img" aria-label="Career aspirations among filtered respondents">
-        <circle cx="105" cy="105" r="64" fill="none" stroke="#e9e9e2" strokeWidth="22" />
+        <circle cx="105" cy="105" r="64" fill="none" stroke="#E5E7EB" strokeWidth="22" />
         {entries.map((entry, index) => {
           const length = (entry.count / total) * circumference
           const segmentOffset = offset
@@ -598,7 +572,7 @@ function App() {
   if (loading) {
     return (
       <main className="loading-state">
-        <div className="brand-mark">O</div>
+        <BrandMark size="footer" />
         <p>Loading the Pakistan Opportunity Index…</p>
       </main>
     )
@@ -620,16 +594,7 @@ function App() {
 
   return (
     <main className="site-shell">
-      <header className="topbar">
-        <a className="brand" href="#top" aria-label="Opportunity Mapping Lab home">
-          <span className="brand-mark">O</span>
-          <span>
-            <strong>Opportunity Mapping Lab</strong>
-            <small>PAKISTAN OPPORTUNITY INDEX</small>
-          </span>
-        </a>
-        <div className="edition">RESEARCH BRIEF <span>·</span> INDEX V1</div>
-      </header>
+      <SiteHeader />
 
       <section className="intro" id="top">
         <p className="kicker">EDUCATION · TECHNOLOGY · OPPORTUNITY</p>
@@ -657,7 +622,7 @@ function App() {
         </div>
       </section>
 
-      <section className="summary-section" aria-label="Survey summary">
+      <section className="summary-section" id="overview" aria-label="Survey summary">
         <div className="section-lead">
           <p className="kicker">THE SAMPLE</p>
           <p className="section-context">
@@ -758,7 +723,7 @@ function App() {
         </p>
       )}
 
-      <section className="visual-section">
+      <section className="visual-section" id="geography">
         <div className="section-title">
           <div>
             <p className="kicker">01 — PLACE &amp; INSTITUTION</p>
@@ -770,30 +735,46 @@ function App() {
           </p>
         </div>
         <div className="chart-grid">
-          <article className="chart-card">
-            <ChartHeading eyebrow="GEOGRAPHY" title="Average score by province" description="Respondent averages · sorted by POI score" unit="0–100" />
+          <ChartCard
+            eyebrow="GEOGRAPHY"
+            title="Average score by province"
+            description="Respondent averages · sorted by POI score"
+            unit="0–100"
+            footnote="Province-level response counts are shown in each tooltip."
+          >
             <HorizontalBars values={provinceData} countTotal={filtered.length} />
-            <p className="chart-footnote">Province-level response counts are shown in each tooltip.</p>
-          </article>
-          <article className="chart-card">
-            <ChartHeading eyebrow="SETTLEMENT" title="Urban, semi-urban &amp; rural" description="The report uses “peri-urban”; the workbook labels this “Semi-Urban”." unit="0–100" />
-            <HorizontalBars values={settingData} accent="#b36b48" countTotal={filtered.length} />
-            <p className="chart-footnote">Mean POI by self-reported community setting.</p>
-          </article>
-          <article className="chart-card">
-            <ChartHeading eyebrow="SCHOOLING" title="Institution type" description="A comparison of reported institution categories." unit="0–100" />
-            <HorizontalBars values={institutionData} accent="#52796b" countTotal={filtered.length} />
-            <p className="chart-footnote">Categories are school/college and university types, not named institutions.</p>
-          </article>
-          <article className="chart-card">
-            <ChartHeading eyebrow="FAMILY BACKGROUND" title="Parents’ highest education" description="Average POI by the highest reported parental attainment." unit="0–100" />
-            <HorizontalBars values={parentEducationData} accent="#a87538" countTotal={filtered.length} />
-            <p className="chart-footnote">Values describe association in this sample; they are not causal estimates.</p>
-          </article>
+          </ChartCard>
+          <ChartCard
+            eyebrow="SETTLEMENT"
+            title="Urban, semi-urban &amp; rural"
+            description="The report uses “peri-urban”; the workbook labels this “Semi-Urban”."
+            unit="0–100"
+            footnote="Mean POI by self-reported community setting."
+          >
+            <HorizontalBars values={settingData} accent="#B45309" countTotal={filtered.length} />
+          </ChartCard>
+          <ChartCard
+            eyebrow="SCHOOLING"
+            title="Institution type"
+            description="A comparison of reported institution categories."
+            unit="0–100"
+            footnote="Categories are school/college and university types, not named institutions."
+          >
+            <HorizontalBars values={institutionData} accent="#526779" countTotal={filtered.length} />
+          </ChartCard>
+          <ChartCard
+            eyebrow="FAMILY BACKGROUND"
+            title="Parents’ highest education"
+            description="Average POI by the highest reported parental attainment."
+            unit="0–100"
+            footnote="Values describe association in this sample; they are not causal estimates."
+          >
+            <HorizontalBars values={parentEducationData} accent="#14532D" countTotal={filtered.length} />
+          </ChartCard>
         </div>
       </section>
 
-      <section className="visual-section">
+      <section className="visual-section" id="analysis">
         <div className="section-title">
           <div>
             <p className="kicker">02 — MATERIAL ACCESS</p>
@@ -805,8 +786,13 @@ function App() {
           </p>
         </div>
         <div className="chart-grid">
-          <article className="chart-card chart-card-wide">
-            <ChartHeading eyebrow="HOUSEHOLD INCOME" title="Income band and individual POI scores" description="Each mark is one respondent; small horizontal jitter separates overlapping scores." />
+          <ChartCard
+            eyebrow="HOUSEHOLD INCOME"
+            title="Income band and individual POI scores"
+            description="Each mark is one respondent; small horizontal jitter separates overlapping scores."
+            className="chart-card-wide"
+            footnote="“Above 100,000” and undisclosed income are omitted from this chart (n varies). The upper band combines brackets above PKR 500,000."
+          >
             <ScatterPlot
               responses={incomeResponses}
               xValue={(response) => incomeTicks.findIndex((tick) => tick.label === getIncomeBand(response.income))}
@@ -814,17 +800,20 @@ function App() {
               xTicks={incomeTicks}
               description="Individual POI scores across classifiable income brackets."
             />
-            <p className="chart-footnote">“Above 100,000” and undisclosed income are omitted from this chart (n varies). The upper band combines brackets above PKR 500,000.</p>
-          </article>
-          <article className="chart-card">
-            <ChartHeading eyebrow="SCORE DISTRIBUTION" title="The index across respondents" description="Ten-point bins, shaded by the requested score classifications." />
+          </ChartCard>
+          <ChartCard
+            eyebrow="SCORE DISTRIBUTION"
+            title="The index across respondents"
+            description="Ten-point bins, shaded by the requested score classifications."
+            footnote="Bands follow the dashboard brief and are not validated POI v1 classifications."
+          >
             <ScoreDistribution responses={filtered} />
             <div className="band-legend">
               {bands.map((band) => (
                 <span key={band.label}><i style={{ background: band.color }} />{band.label}</span>
               ))}
             </div>
-          </article>
+          </ChartCard>
         </div>
       </section>
 
@@ -840,13 +829,20 @@ function App() {
           </p>
         </div>
         <div className="chart-grid">
-          <article className="chart-card">
-            <ChartHeading eyebrow="AI USE" title="Frequency of AI use" description="For learning or work · all response categories" />
-            <HorizontalBars values={aiUsageData} metric="count" accent="#315f54" countTotal={filtered.length} />
-            <p className="chart-footnote">“Occasionally” is the workbook’s response label for the non-daily category.</p>
-          </article>
-          <article className="chart-card">
-            <ChartHeading eyebrow="AI USE &amp; CAREER CONFIDENCE" title="AI use and career confidence" description="Each mark is one respondent; confidence is self-rated from 1 to 5." />
+          <ChartCard
+            eyebrow="AI USE"
+            title="Frequency of AI use"
+            description="For learning or work · all response categories"
+            footnote="“Occasionally” is the workbook’s response label for the non-daily category."
+          >
+            <HorizontalBars values={aiUsageData} metric="count" accent="#14532D" countTotal={filtered.length} />
+          </ChartCard>
+          <ChartCard
+            eyebrow="AI USE &amp; CAREER CONFIDENCE"
+            title="AI use and career confidence"
+            description="Each mark is one respondent; confidence is self-rated from 1 to 5."
+            footnote="Career confidence is a self-reported resource rating and also contributes to POI v1."
+          >
             <ScatterPlot
               responses={filtered}
               xValue={(response) => aiOptions.indexOf(response.aiUsage)}
@@ -857,10 +853,13 @@ function App() {
               yTicks={confidenceTicks}
               description="Individual career confidence ratings by AI-use frequency."
             />
-            <p className="chart-footnote">Career confidence is a self-reported resource rating and also contributes to POI v1.</p>
-          </article>
-          <article className="chart-card">
-            <ChartHeading eyebrow="CAREER CONFIDENCE" title="Confidence in available resources" description="Respondents rate how well their current environment supports their desired career, from 1 to 5." />
+          </ChartCard>
+          <ChartCard
+            eyebrow="CAREER CONFIDENCE"
+            title="Confidence in available resources"
+            description="Respondents rate how well their current environment supports their desired career, from 1 to 5."
+            footnote="This confidence item also contributes to POI v1 opportunity-access scoring."
+          >
             <ScatterPlot
               responses={filtered}
               xValue={(response) => response.careerConfidence}
@@ -868,13 +867,15 @@ function App() {
               xTicks={confidenceTicks}
               description="Individual POI scores against self-rated career-resource confidence."
             />
-            <p className="chart-footnote">This confidence item also contributes to POI v1 opportunity-access scoring.</p>
-          </article>
-          <article className="chart-card">
-            <ChartHeading eyebrow="CAREER ASPIRATIONS" title="Fields respondents aspire to" description="Most frequent coded responses; remaining fields are grouped." />
+          </ChartCard>
+          <ChartCard
+            eyebrow="CAREER ASPIRATIONS"
+            title="Fields respondents aspire to"
+            description="Most frequent coded responses; remaining fields are grouped."
+            footnote="The source includes a large “Other” category; it is retained as reported."
+          >
             <AspirationDonut responses={filtered} />
-            <p className="chart-footnote">The source includes a large “Other” category; it is retained as reported.</p>
-          </article>
+          </ChartCard>
         </div>
       </section>
 
@@ -889,16 +890,22 @@ function App() {
             than 100%.
           </p>
         </div>
-        <article className="chart-card">
-          <ChartHeading eyebrow="BARRIERS TO SUCCESS" title="Most frequently reported barriers" description="Count of respondents selecting each barrier; multiple answers allowed." />
-          <HorizontalBars values={barrierData} metric="count" accent="#b45748" countTotal={filtered.length} />
-          <p className="chart-footnote">Seven source responses did not provide a barrier selection.</p>
-        </article>
+        <ChartCard
+          eyebrow="BARRIERS TO SUCCESS"
+          title="Most frequently reported barriers"
+          description="Count of respondents selecting each barrier; multiple answers allowed."
+          footnote="Seven source responses did not provide a barrier selection."
+        >
+          <HorizontalBars values={barrierData} metric="count" accent="#A43D36" countTotal={filtered.length} />
+        </ChartCard>
       </section>
 
       <section className="methodology-section" id="methodology">
         <div className="methodology-intro">
-          <p className="kicker">READ THE MEASURE</p>
+          <div className="methodology-brand">
+            <BrandMark size="inline" />
+            <p className="kicker">READ THE MEASURE</p>
+          </div>
           <h2>What the index does — and does not — measure.</h2>
           <p>
             POI v1 is a study-specific composite of reported access and awareness.
@@ -978,14 +985,9 @@ function App() {
         </div>
       </section>
 
-      <footer className="footer">
-        <a className="brand footer-brand" href="#top">
-          <span className="brand-mark">O</span>
-          <span><strong>Opportunity Mapping Lab</strong><small>PAKISTAN OPPORTUNITY INDEX</small></span>
-        </a>
-        <p>Survey findings · descriptive, sample-specific and non-causal</p>
-        <a href="#top" className="back-top">Back to top ↑</a>
-      </footer>
+      <ReportReader />
+
+      <SiteFooter />
     </main>
   )
 }

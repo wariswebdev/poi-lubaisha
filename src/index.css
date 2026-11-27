@@ -2,21 +2,24 @@
 
 :root {
   font-family: Inter, "Segoe UI", Arial, sans-serif;
-  color: #202a25;
-  background: #f8f8f4;
+  color: #0F172A;
+  background: #FAFAF8;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-variant-numeric: lining-nums;
 
-  --paper: #f8f8f4;
-  --paper-light: #fcfcf9;
-  --ink: #202a25;
-  --muted: #747d76;
-  --green: #315f54;
-  --rust: #ad604b;
-  --line: #e2e5df;
-  --line-strong: #cfd5cc;
+  --paper: #FAFAF8;
+  --paper-light: #FFFFFF;
+  --panel: #F4F3EF;
+  --ink: #0F172A;
+  --muted: #475569;
+  --green: #14532D;
+  --brass: #B45309;
+  --rust: #B45309;
+  --line: #E2E8F0;
+  --line-strong: #CBD5E1;
   --serif: Georgia, "Times New Roman", serif;
   --sans: Inter, "Segoe UI", Arial, sans-serif;
 }
@@ -51,6 +54,10 @@ summary:focus-visible {
 }
 
 ::selection {
-  background: #cddfd2;
+  background: #DCE7DE;
   color: var(--ink);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }

@@ -13,7 +13,26 @@ npm run dev
 ```
 
 `npm run build` type-checks and builds the static site. The included sample data
-is `public/data/poi-responses.csv`.
+is `public/data/poi-responses.csv`; the compiled research report is
+`public/poi-report.pdf`.
+
+## Read the research report
+
+The dashboard navigation links to a read-only report section with a responsive
+inline PDF reader, compact/expanded reader controls, and an open-in-new-tab
+option. Replace `public/poi-report.pdf` with the newly compiled PDF to publish
+an updated report; keep the filename to avoid changing the app. If you need a
+different local filename or a public PDF URL, set `VITE_POI_REPORT_URL` in
+`.env`:
+
+```dotenv
+VITE_POI_REPORT_URL=/poi-report.pdf
+```
+
+For a hosted URL, ensure it is public and permits embedding; the open-in-new-tab
+control is available as a fallback if a browser blocks inline PDF viewing.
+When the configured file is missing, the report section explains where to add
+it. Do not publish Overleaf or editable source links in the reader.
 
 ## Update or connect a data source
 
@@ -64,3 +83,6 @@ items; the report excludes those 103 respondents from POI scoring. The sample
 is a convenience survey, not a nationally representative probability sample.
 Associations are descriptive, not causal. See `docs/data-audit.md` and the
 methodology drawer in the dashboard for the source audit and limitations.
+
+The page structure, brand palette, typography and component organization are
+outlined in [`docs/design-system.md`](docs/design-system.md).
