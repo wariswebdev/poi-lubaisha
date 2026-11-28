@@ -37,8 +37,8 @@ const emptyFilters: Filters = {
 }
 
 const bands = [
-  { label: 'Exceptional opportunity', min: 90, color: '#14532D' },
-  { label: 'High opportunity', min: 75, color: '#4F772D' },
+  { label: 'Exceptional opportunity', min: 90, color: '#334155' },
+  { label: 'High opportunity', min: 75, color: '#526779' },
   { label: 'Moderate', min: 60, color: '#D6A53D' },
   { label: 'Low', min: 40, color: '#B45309' },
   { label: 'Critical opportunity gap', min: 0, color: '#A43D36' },
@@ -54,7 +54,22 @@ const incomeOptions = [
   'Ambiguous (excluded)',
   'Not reported',
 ]
-const aspirationColors = ['#14532D', '#B45309', '#526779', '#789078', '#9A493B', '#A8A18D']
+const aspirationColors = ['#334155', '#B45309', '#526779', '#8A8176', '#9A493B', '#A8A18D']
+const teamMembers = [
+  {
+    name: 'Lubaisha Sheikh',
+    role: 'Founder & Director',
+    image: `${import.meta.env.BASE_URL}ceo.jpg`,
+    alt: 'Portrait of Lubaisha Sheikh',
+    isPlaceholder: false,
+  },
+  {
+    name: 'Abdul Waris Ghazi',
+    role: 'Project Coordinator',
+    image: `${import.meta.env.BASE_URL}team-abdulwaris-avatar.svg`,
+    alt: 'Illustrated avatar',
+  },
+]
 const minimumGroupSize = 5
 const minimumScatterSize = 10
 
@@ -100,7 +115,7 @@ function formatCount(value: number) {
 function HorizontalBars({
   values,
   metric = 'score',
-  accent = '#14532D',
+  accent = '#334155',
   maxValue = 100,
   countTotal,
   emptyText = `No reportable groups (n ≥ ${minimumGroupSize}) match these filters.`,
@@ -253,7 +268,7 @@ function ScatterPlot({
               cx={cx}
               cy={cy}
               r="3.5"
-              fill="#14532D"
+              fill="#334155"
               fillOpacity="0.48"
               stroke="#fff"
               strokeWidth="0.8"
@@ -597,7 +612,6 @@ function App() {
       <SiteHeader />
 
       <section className="intro" id="top">
-        <p className="kicker">EDUCATION · TECHNOLOGY · OPPORTUNITY</p>
         <div className="intro-grid">
           <div>
             <h1>Opportunity is shaped by more than access alone.</h1>
@@ -606,19 +620,6 @@ function App() {
               and opportunity awareness intersect across Pakistan.
             </p>
           </div>
-          <aside className="intro-note">
-            <span className="note-rule" />
-            <p>
-              A descriptive portrait of <strong>{formatCount(responses.length)} respondents</strong> — not
-              a nationally representative estimate.
-            </p>
-            <a href="#methodology">How to read this index <span aria-hidden="true">↗</span></a>
-          </aside>
-        </div>
-        <div className="intro-meta">
-          <span>PAKISTAN</span>
-          <span>13 survey items · 4 dimensions</span>
-          <span>Source: Standardized Tally survey</span>
         </div>
       </section>
 
@@ -723,7 +724,7 @@ function App() {
         </p>
       )}
 
-      <section className="visual-section" id="geography">
+      <section className="visual-section visual-section--place" id="geography">
         <div className="section-title">
           <div>
             <p className="kicker">01 — PLACE &amp; INSTITUTION</p>
@@ -769,12 +770,12 @@ function App() {
             unit="0–100"
             footnote="Values describe association in this sample; they are not causal estimates."
           >
-            <HorizontalBars values={parentEducationData} accent="#14532D" countTotal={filtered.length} />
+            <HorizontalBars values={parentEducationData} accent="#334155" countTotal={filtered.length} />
           </ChartCard>
         </div>
       </section>
 
-      <section className="visual-section" id="analysis">
+      <section className="visual-section visual-section--resources" id="analysis">
         <div className="section-title">
           <div>
             <p className="kicker">02 — MATERIAL ACCESS</p>
@@ -817,7 +818,7 @@ function App() {
         </div>
       </section>
 
-      <section className="visual-section">
+      <section className="visual-section visual-section--digital">
         <div className="section-title">
           <div>
             <p className="kicker">03 — DIGITAL LEARNING &amp; FUTURE</p>
@@ -835,7 +836,7 @@ function App() {
             description="For learning or work · all response categories"
             footnote="“Occasionally” is the workbook’s response label for the non-daily category."
           >
-            <HorizontalBars values={aiUsageData} metric="count" accent="#14532D" countTotal={filtered.length} />
+            <HorizontalBars values={aiUsageData} metric="count" accent="#334155" countTotal={filtered.length} />
           </ChartCard>
           <ChartCard
             eyebrow="AI USE &amp; CAREER CONFIDENCE"
@@ -879,7 +880,7 @@ function App() {
         </div>
       </section>
 
-      <section className="visual-section barriers-section">
+      <section className="visual-section visual-section--barriers barriers-section">
         <div className="section-title">
           <div>
             <p className="kicker">04 — PERCEIVED BARRIERS</p>
@@ -982,6 +983,36 @@ function App() {
               </p>
             </div>
           </details>
+        </div>
+      </section>
+
+      <section className="team-section" id="team" aria-labelledby="team-title">
+        <div className="section-title">
+          <div>
+            <p className="kicker">THE PEOPLE BEHIND THE INDEX</p>
+            <h2 id="team-title">Meet the team.</h2>
+          </div>
+          <p className="section-summary">
+            The people coordinating the Opportunity Mapping Lab’s research and
+            public-facing work.
+          </p>
+        </div>
+        <div className="team-grid">
+          {teamMembers.map((member) => (
+            <article className="team-card" key={member.name}>
+              <div className="team-portrait">
+                <img
+                  src={member.image}
+                  alt={member.alt}
+                  loading="lazy"
+                />
+              </div>
+              <div className="team-card-copy">
+                <h3>{member.name}</h3>
+                <p>{member.role}</p>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 

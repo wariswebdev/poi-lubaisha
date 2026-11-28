@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import BrandMark from './BrandMark'
 
 export default function ReportReader() {
-  const [compact, setCompact] = useState(false)
   const [availability, setAvailability] = useState<
     'checking' | 'available' | 'missing' | 'unknown'
   >('checking')
@@ -44,15 +43,6 @@ export default function ReportReader() {
           </div>
         </div>
         <div className="report-controls">
-          <button
-            className="reader-toggle"
-            type="button"
-            aria-label="Toggle compact or expanded report reader"
-            aria-pressed={compact}
-            onClick={() => setCompact((current) => !current)}
-          >
-            {compact ? 'Compact reader' : 'Expanded reader'}
-          </button>
           {availability !== 'missing' && (
             <a
               className="full-view-link"
@@ -102,7 +92,7 @@ export default function ReportReader() {
               </a>
             </p>
           )}
-          <div className={`report-frame${compact ? ' is-compact' : ''}`}>
+          <div className="report-frame">
             <iframe
               src={readerUrl}
               title="Pakistan Opportunity Index v1 research report"

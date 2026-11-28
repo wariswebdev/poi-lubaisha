@@ -15,11 +15,10 @@ export function SiteHeader() {
         <a href="#geography">Geography</a>
         <a href="#analysis">Analysis</a>
         <a href="#methodology">Methodology</a>
+        <a href="#team">Team</a>
         <a href="#report">Report</a>
       </nav>
-      <div className="edition">
-        RESEARCH SERIES <span>·</span> POI V1
-      </div>
+
     </header>
   )
 }

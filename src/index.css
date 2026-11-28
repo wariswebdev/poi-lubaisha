@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
   color: #0F172A;
   background: #FAFAF8;
   font-synthesis: none;
@@ -15,13 +15,13 @@
   --panel: #F4F3EF;
   --ink: #0F172A;
   --muted: #475569;
-  --green: #14532D;
+  --navy: #334155;
   --brass: #B45309;
   --rust: #B45309;
   --line: #E2E8F0;
   --line-strong: #CBD5E1;
-  --serif: Georgia, "Times New Roman", serif;
-  --sans: Inter, "Segoe UI", Arial, sans-serif;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "DM Sans", "Segoe UI", Arial, sans-serif;
 }
 
 * {
@@ -54,7 +54,7 @@ summary:focus-visible {
 }
 
 ::selection {
-  background: #DCE7DE;
+  background: #E2E8F0;
   color: var(--ink);
 }
 
