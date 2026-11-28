@@ -15,8 +15,7 @@ treatments to make the reading flow easier to scan.
 `App.tsx` owns CSV loading, filters, aggregation and the page reading order.
 Reusable presentation components live in `src/components/`:
 
-- `BrandMark.tsx` renders the shared POML wordmark at header, section and footer
-  sizes.
+- `BrandMark.tsx` renders the POML wordmark in the navigation only.
 - `SiteChrome.tsx` contains the sticky anchor navigation and footer.
 - `ChartCard.tsx` standardizes chart title, explanatory text, unit and source
   note across chart types.
@@ -29,12 +28,10 @@ in `src/data/poi.ts`.
 
 ## Logo and colors
 
-`BrandMark.tsx` now uses the current `public/logo.jpg` directly across the
-navigation, methodology, report and footer. Its original proportions are
-preserved; responsive width settings keep the full stacked wordmark legible
-without overwhelming the navigation. The navigation and logo-bearing report,
-methodology and footer surfaces use white backing so the logo's white image
-background reads as intentional rather than as a mismatched block.
+`BrandMark.tsx` uses `public/logo.jpg` in the navigation only. Its original
+proportions are preserved, and the light navbar blends with the logo's white
+image background. The footer uses the full organization name as text; report
+and methodology sections remain logo-free.
 
 The Team section uses small circular portraits in an auto-fitting card grid.
 Lubaisha Sheikh's portrait comes from `public/ceo.jpg`; Abdul Waris Ghazi's

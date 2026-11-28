@@ -26,10 +26,10 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="footer">
-      <a className="brand footer-brand" href="#top" aria-label="Back to dashboard top">
-        <BrandMark size="footer" />
-      </a>
-      <p>Survey findings · descriptive, sample-specific and non-causal</p>
+      <p className="footer-identity">
+        <strong>Pakistan Opportunity Mapping Lab</strong>
+        <span>Survey findings · descriptive, sample-specific and non-causal</span>
+      </p>
       <a href="#top" className="back-top">
         Back to top ↑
       </a>

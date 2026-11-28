@@ -5,7 +5,6 @@ import {
   parsePoiCsv,
   type PoiResponse,
 } from './data/poi'
-import BrandMark from './components/BrandMark'
 import ChartCard from './components/ChartCard'
 import ReportReader from './components/ReportReader'
 import { SiteFooter, SiteHeader } from './components/SiteChrome'
@@ -587,7 +586,6 @@ function App() {
   if (loading) {
     return (
       <main className="loading-state">
-        <BrandMark size="footer" />
         <p>Loading the Pakistan Opportunity Index…</p>
       </main>
     )
@@ -636,7 +634,7 @@ function App() {
           <article className="kpi-card">
             <span className="kpi-label">Index responses</span>
             <strong className="kpi-number">{formatCount(filtered.length)}</strong>
-            <span className="kpi-note">Complete POI v1 observations</span>
+            <span className="kpi-note">Complete POI observations</span>
           </article>
           <article className="kpi-card">
             <span className="kpi-label">Average POI score</span>
@@ -727,7 +725,7 @@ function App() {
       <section className="visual-section visual-section--place" id="geography">
         <div className="section-title">
           <div>
-            <p className="kicker">01 — PLACE &amp; INSTITUTION</p>
+            <p className="kicker">01 : PLACE &amp; INSTITUTION</p>
             <h2>Opportunity differs across settings.</h2>
           </div>
           <p className="section-summary">
@@ -778,7 +776,7 @@ function App() {
       <section className="visual-section visual-section--resources" id="analysis">
         <div className="section-title">
           <div>
-            <p className="kicker">02 — MATERIAL ACCESS</p>
+            <p className="kicker">02 : MATERIAL ACCESS</p>
             <h2>Household resources and opportunity.</h2>
           </div>
           <p className="section-summary">
@@ -821,7 +819,7 @@ function App() {
       <section className="visual-section visual-section--digital">
         <div className="section-title">
           <div>
-            <p className="kicker">03 — DIGITAL LEARNING &amp; FUTURE</p>
+            <p className="kicker">03 : DIGITAL LEARNING &amp; FUTURE</p>
             <h2>Tools, confidence and aspirations.</h2>
           </div>
           <p className="section-summary">
@@ -883,7 +881,7 @@ function App() {
       <section className="visual-section visual-section--barriers barriers-section">
         <div className="section-title">
           <div>
-            <p className="kicker">04 — PERCEIVED BARRIERS</p>
+            <p className="kicker">04 : PERCEIVED BARRIERS</p>
             <h2>What respondents say holds them back.</h2>
           </div>
           <p className="section-summary">
@@ -903,11 +901,10 @@ function App() {
 
       <section className="methodology-section" id="methodology">
         <div className="methodology-intro">
-          <div className="methodology-brand">
-            <BrandMark size="inline" />
+          <div className="methodology-label">
             <p className="kicker">READ THE MEASURE</p>
           </div>
-          <h2>What the index does — and does not — measure.</h2>
+          <h2>What the index does and does not measure.</h2>
           <p>
             POI v1 is a study-specific composite of reported access and awareness.
             It is not a validated national ranking or a measure of future success.

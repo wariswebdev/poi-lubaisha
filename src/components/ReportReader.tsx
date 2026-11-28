@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import BrandMark from './BrandMark'
 
 export default function ReportReader() {
   const [availability, setAvailability] = useState<
@@ -33,7 +32,6 @@ export default function ReportReader() {
     <section className="report-section" id="report" aria-labelledby="report-title">
       <div className="report-heading">
         <div className="report-branding">
-          <BrandMark size="inline" />
           <div>
             <p className="kicker">PUBLICATIONS · RESEARCH REPORT</p>
             <h2 id="report-title">Pakistan Opportunity Index</h2>
